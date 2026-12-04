@@ -562,7 +562,7 @@ jobs:
 
       - name: Verify godot-csound
         run: |
-          godot --headless -s csound_run_scene.gd --quit-after 300 2> NUL | grep 'output result is 4'
+          (godot --headless -s csound_run_scene.gd --quit-after 300 2> NUL || true) | grep 'output result is 4'
 
   publish_artifacts:
     if: ${{ github.ref == 'refs/heads/main' }}

@@ -313,8 +313,6 @@ int CsoundInstance::process_sample(AudioFrame *p_buffer, float p_rate, int p_fra
 
     lock();
 
-    int read = p_frames;
-
     if (Time::get_singleton()) {
         last_mix_time = Time::get_singleton()->get_ticks_usec();
     }
@@ -325,14 +323,15 @@ int CsoundInstance::process_sample(AudioFrame *p_buffer, float p_rate, int p_fra
             p_buffer[frame].right = 0;
         }
     } else {
-        csoundReadCircularBuffer(csound->GetCsound(), output_left_channel.buffer, temp_buffer, p_frames);
-        for (int i = 0; i < read; i++) {
-            p_buffer[i].left = temp_buffer[i];
+        int left_read = csoundReadCircularBuffer(csound->GetCsound(), output_left_channel.buffer, temp_buffer, p_frames);
+        for (int frame = 0; frame < p_frames; frame++) {
+            p_buffer[frame].left = frame < left_read ? temp_buffer[frame] : 0;
         }
 
-        csoundReadCircularBuffer(csound->GetCsound(), output_right_channel.buffer, temp_buffer, p_frames);
-        for (int i = 0; i < read; i++) {
-            p_buffer[i].right = temp_buffer[i];
+        int right_read =
+                csoundReadCircularBuffer(csound->GetCsound(), output_right_channel.buffer, temp_buffer, p_frames);
+        for (int frame = 0; frame < p_frames; frame++) {
+            p_buffer[frame].right = frame < right_read ? temp_buffer[frame] : 0;
         }
     }
 

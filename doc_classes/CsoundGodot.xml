@@ -10,17 +10,17 @@
 	</tutorials>
 	<methods>
 		<method name="compile_csd">
-			<return type="void" />
+			<return type="bool" />
 			<param index="0" name="csd" type="String" />
 			<description>
-                Method used to compile a Csound input file (.csd file) or a text string.
+                Method used to compile a Csound input file (.csd file) or a text string. Returns [code]true[/code] on success, or [code]false[/code] on failure.
 			</description>
 		</method>
 		<method name="compile_orchestra">
-			<return type="void" />
+			<return type="bool" />
 			<param index="0" name="orchestra" type="String" />
 			<description>
-                Method used to parse and compile the given [param orchestra] from a string.
+                Method used to parse and compile the given [param orchestra] from a string. Returns [code]true[/code] on success, or [code]false[/code] on failure.
 			</description>
 		</method>
 		<method name="evaluate_code">

@@ -556,22 +556,34 @@ double CsoundInstance::evaluate_code(String message) {
     return result;
 }
 
-void CsoundInstance::compile_csd(String csd) {
+bool CsoundInstance::compile_csd(String csd) {
     if (!initialized) {
-        return;
+        return false;
     }
 
     CharString char_string = csd.ascii();
-    csound->CompileCSD(char_string.get_data(), 1);
+    lock();
+    bool success = false;
+    if (initialized && csound != NULL) {
+        success = csound->CompileCSD(char_string.get_data(), 1, 0) == CSOUND_SUCCESS;
+    }
+    unlock();
+    return success;
 }
 
-void CsoundInstance::compile_orchestra(String orchestra) {
+bool CsoundInstance::compile_orchestra(String orchestra) {
     if (!initialized) {
-        return;
+        return false;
     }
 
     CharString char_string = orchestra.ascii();
-    csound->CompileOrc(char_string.get_data(), 1);
+    lock();
+    bool success = false;
+    if (initialized && csound != NULL) {
+        success = csound->CompileOrc(char_string.get_data(), 0) == CSOUND_SUCCESS;
+    }
+    unlock();
+    return success;
 }
 
 void CsoundInstance::send_control_channel(String channel, float value) {
@@ -1238,7 +1250,7 @@ void CsoundInstance::_bind_methods() {
 
     ClassDB::bind_method(D_METHOD("event_string", "message"), &CsoundInstance::event_string);
     ClassDB::bind_method(D_METHOD("evaluate_code", "message"), &CsoundInstance::evaluate_code);
-    ClassDB::bind_method(D_METHOD("compile_csd", "orchestra"), &CsoundInstance::compile_csd);
+    ClassDB::bind_method(D_METHOD("compile_csd", "csd"), &CsoundInstance::compile_csd);
     ClassDB::bind_method(D_METHOD("compile_orchestra", "orchestra"), &CsoundInstance::compile_orchestra);
 
     ClassDB::bind_method(D_METHOD("send_control_channel", "channel", "value"), &CsoundInstance::send_control_channel);

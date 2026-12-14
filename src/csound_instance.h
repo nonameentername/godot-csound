@@ -164,8 +164,8 @@ public:
 
     void event_string(String message);
     double evaluate_code(String message);
-    void compile_csd(String csd);
-    void compile_orchestra(String orchestra);
+    bool compile_csd(String csd);
+    bool compile_orchestra(String orchestra);
 
     void send_control_channel(String channel, float value);
     float get_control_channel(String channel);

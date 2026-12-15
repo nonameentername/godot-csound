@@ -9,13 +9,13 @@ PLATFORM=windows
 endif
 
 release-build:
-	scons platform=$(PLATFORM) target=template_release
+	scons platform=$(PLATFORM) target=template_release api_version=4.8
 
 dev-build:
-	scons platform=$(PLATFORM) target=template_debug dev_build=yes debug_symbols=yes
+	scons platform=$(PLATFORM) target=template_debug dev_build=yes debug_symbols=yes api_version=4.8
 
 godot-cpp:
-	(cd godot-cpp && scons platform=$(PLATFORM) bits=64 generate_bindings=yes)
+	(cd godot-cpp && scons platform=$(PLATFORM) bits=64 generate_bindings=yes api_version=4.8)
 
 format:
 	clang-format -i src/*.cpp src/*.h
@@ -27,8 +27,8 @@ clean:
 	rm -rf addons/csound/bin
 
 compiledb: clean
-	scons -c platform=$(PLATFORM) target=template_debug dev_build=yes debug_symbols=yes | tee build-log.txt
-	scons platform=$(PLATFORM) target=template_debug dev_build=yes debug_symbols=yes | tee build-log.txt
+	scons -c platform=$(PLATFORM) target=template_debug dev_build=yes debug_symbols=yes api_version=4.8 | tee build-log.txt
+	scons platform=$(PLATFORM) target=template_debug dev_build=yes debug_symbols=yes api_version=4.8 | tee build-log.txt
 	compiledb --parse build-log.txt
 
 SHELL_COMMAND = bash

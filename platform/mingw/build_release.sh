@@ -40,4 +40,4 @@ cp /usr/lib/gcc/x86_64-w64-mingw32/*-posix/libgcc_s_seh-1.dll $prefix/lib/
 cp /usr/x86_64-w64-mingw32/lib/libwinpthread-1.dll $prefix/lib/
 
 cd $dir
-scons platform=windows target=template_release
+scons platform=windows target=template_release api_version=4.8

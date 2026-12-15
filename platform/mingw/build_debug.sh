@@ -40,7 +40,7 @@ cp /usr/lib/gcc/x86_64-w64-mingw32/*-posix/libgcc_s_seh-1.dll $prefix/lib/
 cp /usr/x86_64-w64-mingw32/lib/libwinpthread-1.dll $prefix/lib/
 
 cd $dir
-scons platform=windows target=template_debug dev_build=yes debug_symbols=yes
+scons platform=windows target=template_debug dev_build=yes debug_symbols=yes api_version=4.8
 
 for dll in $(find $prefix/lib -type f); do
     cp $dll $prefix/..

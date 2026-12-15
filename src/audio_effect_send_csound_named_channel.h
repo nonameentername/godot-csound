@@ -19,7 +19,7 @@ private:
     bool has_data = false;
 
 public:
-    virtual void _process(const void *src_buffer, AudioFrame *dst_buffer, int32_t frame_count) override;
+    virtual void _process(const AudioFrame *src_buffer, AudioFrame *dst_buffer, int32_t frame_count) override;
     virtual bool _process_silence() const override;
 
 protected:

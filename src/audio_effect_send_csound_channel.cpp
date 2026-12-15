@@ -104,18 +104,16 @@ Ref<AudioEffectInstance> AudioEffectSetCsoundChannel::_instantiate() {
     return ins;
 }
 
-void AudioEffectSetCsoundChannelInstance::_process(const void *p_src_frames, AudioFrame *p_dst_frames,
+void AudioEffectSetCsoundChannelInstance::_process(const AudioFrame *p_src_frames, AudioFrame *p_dst_frames,
                                                    int p_frame_count) {
-    AudioFrame *src_frames = (AudioFrame *)p_src_frames;
-
     for (int i = 0; i < p_frame_count; i++) {
         if (base->forward_audio) {
-            p_dst_frames[i] = src_frames[i];
+            p_dst_frames[i] = p_src_frames[i];
         } else {
             p_dst_frames[i].left = 0;
             p_dst_frames[i].right = 0;
         }
-        if (src_frames[i].left > 0 || src_frames[i].right > 0) {
+        if (p_src_frames[i].left > 0 || p_src_frames[i].right > 0) {
             has_data = true;
         }
     }
@@ -129,7 +127,7 @@ void AudioEffectSetCsoundChannelInstance::_process(const void *p_src_frames, Aud
         CsoundInstance *csound_instance = csound_server->get_csound(base->get_csound_name());
         if (csound_instance != NULL) {
             int p_rate = 1;
-            csound_instance->set_channel_sample(src_frames, p_rate, p_frame_count, base->channel_left,
+            csound_instance->set_channel_sample(p_src_frames, p_rate, p_frame_count, base->channel_left,
                                                 base->channel_right);
         }
     }

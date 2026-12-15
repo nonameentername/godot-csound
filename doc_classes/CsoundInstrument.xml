@@ -7,12 +7,12 @@
 	<tutorials>
 	</tutorials>
 	<methods>
-		<method name="get_name" qualifiers="const">
+		<method name="get_instrument_name" qualifiers="const">
 			<return type="String" />
 			<description>
 			</description>
 		</method>
-		<method name="set_name">
+		<method name="set_instrument_name">
 			<return type="void" />
 			<param index="0" name="name" type="String" />
 			<description>

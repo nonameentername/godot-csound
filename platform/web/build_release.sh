@@ -24,4 +24,4 @@ make
 make install
 
 cd $dir
-scons platform=web target=template_release
+scons platform=web target=template_release api_version=4.8

@@ -21,8 +21,8 @@ protected:
 public:
     CsoundInstrument();
 
-    void set_name(const String &name);
-    const String &get_name() const;
+    void set_instrument_name(const String &name);
+    const String &get_instrument_name() const;
 };
 } // namespace godot
 

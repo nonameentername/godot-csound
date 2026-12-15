@@ -412,7 +412,7 @@ func _update_theme():
 		var instrument = CsoundServer.get_csound_instrument(get_index(), i)
 		var tree_item: TreeItem = tree.create_item(root)
 		tree_item.set_cell_mode(0, TreeItem.CELL_MODE_CUSTOM)
-		tree_item.set_text(0, instrument.get_name())
+		tree_item.set_text(0, instrument.get_instrument_name())
 		tree_item.set_editable(0, true)
 		tree_item.set_selectable(0, true)
 		tree_item.set_metadata(0, i)
@@ -485,7 +485,7 @@ func _tree_button_clicked(item: TreeItem, _column: int, _id: int, _mouse_button_
 		updating_csound = true
 
 		var instrument = CsoundInstrument.new()
-		instrument.set_name("NewInstrument")
+		instrument.set_instrument_name("NewInstrument")
 		undo_redo.create_action("Add Csound Instrument")
 		undo_redo.add_do_method(CsoundServer, "add_csound_instrument", get_index(), instrument)
 		undo_redo.add_undo_method(
@@ -524,7 +524,7 @@ func _csound_instrument_changed():
 	var index = selected.get_metadata(0)
 	var instrument: CsoundInstrument = CsoundServer.get_csound_instrument(get_index(), index)
 	CsoundServer.set_edited(true)
-	selected.set_text(0, instrument.get_name())
+	selected.set_text(0, instrument.get_instrument_name())
 
 
 func _csound_delete_instrument(_option: int):

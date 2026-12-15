@@ -21,4 +21,4 @@ zsign -a $dir/addons/csound/bin/macos/release/Library/Frameworks/CsoundLib64.fra
 export OSXCROSS_ROOT=$OSXCROSS_BASE_DIR
 
 cd $dir
-scons platform=macos target=template_release osxcross_sdk=$OSXCROSS_TARGET
+scons platform=macos target=template_release osxcross_sdk=$OSXCROSS_TARGET api_version=4.8

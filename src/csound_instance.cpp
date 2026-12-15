@@ -111,14 +111,14 @@ void CsoundInstance::start() {
 
         if (script.is_null()) {
             godot::UtilityFunctions::push_warning("csound script not specified. Using default csd");
-            int error = csound->CompileCSD(default_csd.ascii(), 1);
+            int error = csound->CompileCSD(default_csd.ascii().get_data(), 1);
             if (error != 0) {
                 godot::UtilityFunctions::push_error("Could not compile default csound script");
                 csound_error = true;
             }
         } else if (script.is_valid()) {
             String path = script->get_path().replace("res://", "");
-            int error = csound->Compile(path.ascii());
+            int error = csound->Compile(path.ascii().get_data());
             if (error != 0) {
                 godot::UtilityFunctions::push_error("Could not compile csound script: ", path);
                 csound_error = true;
@@ -342,7 +342,7 @@ int CsoundInstance::process_sample(AudioFrame *p_buffer, float p_rate, int p_fra
     return p_frames;
 }
 
-void CsoundInstance::set_channel_sample(AudioFrame *p_buffer, float p_rate, int p_frames, int left, int right) {
+void CsoundInstance::set_channel_sample(const AudioFrame *p_buffer, float p_rate, int p_frames, int left, int right) {
     bool has_left_channel = left >= 0 && left < input_channels.size();
     bool has_right_channel = right >= 0 && right < input_channels.size();
 
@@ -398,7 +398,7 @@ int CsoundInstance::get_channel_sample(AudioFrame *p_buffer, float p_rate, int p
     return p_frames;
 }
 
-void CsoundInstance::set_named_channel_sample(AudioFrame *p_buffer, float p_rate, int p_frames, String left,
+void CsoundInstance::set_named_channel_sample(const AudioFrame *p_buffer, float p_rate, int p_frames, String left,
                                            String right) {
     bool has_left_channel = input_named_channels_buffer.has(left);
     bool has_right_channel = input_named_channels_buffer.has(right);

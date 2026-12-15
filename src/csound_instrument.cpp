@@ -6,11 +6,11 @@ CsoundInstrument::CsoundInstrument() {
     name = "NewInstrument";
 }
 
-void CsoundInstrument::set_name(const String &p_name) {
+void CsoundInstrument::set_instrument_name(const String &p_name) {
     name = p_name;
 }
 
-const String &CsoundInstrument::get_name() const {
+const String &CsoundInstrument::get_instrument_name() const {
     return name;
 }
 
@@ -41,6 +41,6 @@ void CsoundInstrument::_get_property_list(List<PropertyInfo> *p_list) const {
 }
 
 void CsoundInstrument::_bind_methods() {
-    ClassDB::bind_method(D_METHOD("set_name", "name"), &CsoundInstrument::set_name);
-    ClassDB::bind_method(D_METHOD("get_name"), &CsoundInstrument::get_name);
+    ClassDB::bind_method(D_METHOD("set_instrument_name", "name"), &CsoundInstrument::set_instrument_name);
+    ClassDB::bind_method(D_METHOD("get_instrument_name"), &CsoundInstrument::get_instrument_name);
 }

@@ -41,8 +41,8 @@ void AudioStreamMyTone::gen_tone(AudioFrame *p_buffer, double p_rate, int p_fram
         if (pos > 1.0) {
             pos -= 1.0;
         }
-        p_buffer[i].left = sin(2.0 * Math_PI * pos);
-        p_buffer[i].right = sin(2.0 * Math_PI * pos);
+        p_buffer[i].left = sin(2.0 * Math::PI * pos);
+        p_buffer[i].right = sin(2.0 * Math::PI * pos);
     }
 }
 

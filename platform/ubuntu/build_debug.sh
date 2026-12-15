@@ -24,4 +24,4 @@ make
 make install
 
 cd $dir
-scons platform=linux target=template_debug dev_build=yes debug_symbols=yes
+scons platform=linux target=template_debug dev_build=yes debug_symbols=yes api_version=4.8

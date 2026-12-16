@@ -5,7 +5,9 @@
 using namespace godot;
 
 AudioEffectSetCsoundNamedChannel::AudioEffectSetCsoundNamedChannel() {
-    CsoundServer::get_singleton()->connect("csound_layout_changed", Callable(this, "csound_layout_changed"));
+    if (CsoundServer *csound_server = CsoundServer::get_singleton()) {
+        csound_server->connect("csound_layout_changed", Callable(this, "csound_layout_changed"));
+    }
 }
 
 AudioEffectSetCsoundNamedChannel::~AudioEffectSetCsoundNamedChannel() {
@@ -16,9 +18,11 @@ void AudioEffectSetCsoundNamedChannel::set_csound_name(const String &name) {
 }
 
 const String &AudioEffectSetCsoundNamedChannel::get_csound_name() const {
-    for (int i = 0; i < CsoundServer::get_singleton()->get_csound_count(); i++) {
-        if (CsoundServer::get_singleton()->get_csound_name(i) == csound_name) {
-            return csound_name;
+    if (CsoundServer *csound_server = CsoundServer::get_singleton()) {
+        for (int i = 0; i < csound_server->get_csound_count(); i++) {
+            if (csound_server->get_csound_name(i) == csound_name) {
+                return csound_name;
+            }
         }
     }
 
@@ -71,8 +75,10 @@ void AudioEffectSetCsoundNamedChannel::csound_layout_changed() {
 }
 
 void AudioEffectSetCsoundNamedChannel::_get_property_list(List<PropertyInfo> *p_list) const {
-    String options = CsoundServer::get_singleton()->get_csound_name_options();
-    p_list->push_back(PropertyInfo(Variant::STRING_NAME, "csound_name", PROPERTY_HINT_ENUM, options));
+    if (CsoundServer *csound_server = CsoundServer::get_singleton()) {
+        String options = csound_server->get_csound_name_options();
+        p_list->push_back(PropertyInfo(Variant::STRING_NAME, "csound_name", PROPERTY_HINT_ENUM, options));
+    }
 }
 
 void AudioEffectSetCsoundNamedChannel::_bind_methods() {
@@ -123,7 +129,7 @@ void AudioEffectSetCsoundNamedChannelInstance::_process(const AudioFrame *p_src_
         return;
     }
 
-    CsoundServer *csound_server = (CsoundServer *)Engine::get_singleton()->get_singleton("CsoundServer");
+    CsoundServer *csound_server = CsoundServer::get_singleton();
     if (csound_server != NULL) {
         CsoundInstance *csound_instance = csound_server->get_csound(base->get_csound_name());
         if (csound_instance != NULL) {

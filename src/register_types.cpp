@@ -2,6 +2,7 @@
 
 #include <gdextension_interface.h>
 
+#include <godot_cpp/classes/audio_server.hpp>
 #include <godot_cpp/classes/engine.hpp>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/defs.hpp>
@@ -21,8 +22,8 @@
 #include "csound_instance.h"
 #include "csound_instrument.h"
 #include "csound_layout.h"
-#include "csound_server_node.h"
 #include "csound_server.h"
+#include "csound_server_node.h"
 #include "editor_audio_meter_notches_csound.h"
 #include "midi_file_reader.h"
 #include "soundfont_file_reader.h"
@@ -73,6 +74,14 @@ void uninitialize_csoundgodot_module(ModuleInitializationLevel p_level) {
 
     if (csound_module != NULL) {
         Engine::get_singleton()->unregister_singleton("CsoundServer");
+        AudioServer *audio_server = AudioServer::get_singleton();
+        if (audio_server != NULL) {
+            audio_server->lock();
+            CsoundServer::clear_singleton();
+            audio_server->unlock();
+        } else {
+            CsoundServer::clear_singleton();
+        }
         csound_module->finalize();
         memdelete(csound_module);
         csound_module = NULL;

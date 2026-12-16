@@ -682,7 +682,8 @@ void CsoundInstance::thread_func() {
 
             float volume = godot::UtilityFunctions::db_to_linear(volume_db);
 
-            if (CsoundServer::get_singleton()->get_solo_mode()) {
+            CsoundServer *csound_server = CsoundServer::get_singleton();
+            if (csound_server != NULL && csound_server->get_solo_mode()) {
                 if (!solo) {
                     volume = 0.0;
                 }

@@ -1,6 +1,7 @@
 #ifndef CSOUNDSERVER_H
 #define CSOUNDSERVER_H
 
+#include <atomic>
 #include <csound.hpp>
 
 #include <godot_cpp/classes/audio_frame.hpp>
@@ -48,7 +49,7 @@ protected:
     bool solo_mode;
     Vector<CsoundInstance *> csound_instances;
     static void _bind_methods();
-    static CsoundServer *singleton;
+    static std::atomic<CsoundServer *> singleton;
 
 public:
     CsoundServer();
@@ -60,6 +61,7 @@ public:
     bool get_edited();
 
     static CsoundServer *get_singleton();
+    static void clear_singleton();
     void delete_server_node();
     void initialize();
     void finalize();

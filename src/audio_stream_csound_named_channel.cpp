@@ -5,7 +5,9 @@
 using namespace godot;
 
 AudioStreamCsoundNamedChannel::AudioStreamCsoundNamedChannel() {
-    CsoundServer::get_singleton()->connect("csound_layout_changed", Callable(this, "csound_layout_changed"));
+    if (CsoundServer *csound_server = CsoundServer::get_singleton()) {
+        csound_server->connect("csound_layout_changed", Callable(this, "csound_layout_changed"));
+    }
 }
 
 AudioStreamCsoundNamedChannel::~AudioStreamCsoundNamedChannel() {
@@ -16,9 +18,11 @@ void AudioStreamCsoundNamedChannel::set_csound_name(const String &name) {
 }
 
 const String &AudioStreamCsoundNamedChannel::get_csound_name() const {
-    for (int i = 0; i < CsoundServer::get_singleton()->get_csound_count(); i++) {
-        if (CsoundServer::get_singleton()->get_csound_name(i) == csound_name) {
-            return csound_name;
+    if (CsoundServer *csound_server = CsoundServer::get_singleton()) {
+        for (int i = 0; i < csound_server->get_csound_count(); i++) {
+            if (csound_server->get_csound_name(i) == csound_name) {
+                return csound_name;
+            }
         }
     }
 
@@ -43,7 +47,8 @@ Ref<AudioStreamPlayback> AudioStreamCsoundNamedChannel::_instantiate_playback() 
 
 int AudioStreamCsoundNamedChannel::process_sample(AudioFrame *p_buffer, float p_rate, int p_frames,
                                                   CsoundChannelReader &left_reader, CsoundChannelReader &right_reader) {
-    CsoundInstance *csound_instance = CsoundServer::get_singleton()->get_csound(get_csound_name());
+    CsoundServer *csound_server = CsoundServer::get_singleton();
+    CsoundInstance *csound_instance = csound_server != NULL ? csound_server->get_csound(get_csound_name()) : NULL;
     if (csound_instance != NULL) {
         return csound_instance->get_named_channel_sample(p_buffer, p_rate, p_frames, channel_left, channel_right,
                                                          left_reader, right_reader);
@@ -94,8 +99,10 @@ void AudioStreamCsoundNamedChannel::csound_layout_changed() {
 }
 
 void AudioStreamCsoundNamedChannel::_get_property_list(List<PropertyInfo> *p_list) const {
-    String options = CsoundServer::get_singleton()->get_csound_name_options();
-    p_list->push_back(PropertyInfo(Variant::STRING_NAME, "csound_name", PROPERTY_HINT_ENUM, options));
+    if (CsoundServer *csound_server = CsoundServer::get_singleton()) {
+        String options = csound_server->get_csound_name_options();
+        p_list->push_back(PropertyInfo(Variant::STRING_NAME, "csound_name", PROPERTY_HINT_ENUM, options));
+    }
 }
 
 void AudioStreamCsoundNamedChannel::_bind_methods() {

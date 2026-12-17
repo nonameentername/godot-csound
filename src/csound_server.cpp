@@ -27,20 +27,20 @@ using namespace godot;
 using namespace emscripten;
 #endif
 
-CsoundServer *CsoundServer::singleton = NULL;
+std::atomic<CsoundServer *> CsoundServer::singleton{NULL};
 
 CsoundServer::CsoundServer() {
     initialized = false;
     layout_loaded = false;
     edited = false;
-    singleton = this;
+    singleton.store(this, std::memory_order_release);
     exit_thread = false;
     call_deferred("initialize");
 }
 
 CsoundServer::~CsoundServer() {
+    clear_singleton();
     finalize();
-    singleton = NULL;
 }
 
 bool CsoundServer::get_solo_mode() {
@@ -56,7 +56,11 @@ bool CsoundServer::get_edited() {
 }
 
 CsoundServer *CsoundServer::get_singleton() {
-    return singleton;
+    return singleton.load(std::memory_order_acquire);
+}
+
+void CsoundServer::clear_singleton() {
+    singleton.store(NULL, std::memory_order_release);
 }
 
 void CsoundServer::add_property(String name, String default_value, GDExtensionVariantType extension_type,
